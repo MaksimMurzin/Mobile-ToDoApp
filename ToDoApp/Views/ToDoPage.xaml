@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDoApp.Views.ToDoPage"
+             Title="ToDoPage">
+    <StackLayout Padding="20">
+        <Label Text="Your Tasks" FontSize="24" />
+        <CollectionView x:Name="todoListView" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete"
+                                   BackgroundColor="Red"
+                                   Invoked="OnDeleteSwipe"
+                                   CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Grid Padding="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <CheckBox IsChecked="{Binding IsCompleted}" />
+                            <Label Text="{Binding Title}" Grid.Column="1" VerticalOptions="Center" />
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+        <Entry x:Name="taskEntry" Placeholder="Add a new task..." />
+        <Button Text="Add Task" Clicked="OnAddTaskClicked" />
+
+        <Button Text="Back to Home"
+        Clicked="OnBackToHomeClicked"
+        HorizontalOptions="Center"
+        VerticalOptions="End"
+        Margin="0,20" />
+
+
+    </StackLayout>
+
+</ContentPage>
